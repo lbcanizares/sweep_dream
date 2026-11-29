@@ -358,7 +358,7 @@ code{display:block;margin-top:8px;padding:12px;border-radius:10px;background:var
 /* ---------- Auth & admin ---------- */
 .auth-layout{display:grid;grid-template-columns:1fr minmax(0,440px);gap:64px;align-items:center;max-width:980px;margin:24px auto}
 .auth-intro h1{font-size:40px;letter-spacing:-.025em;color:var(--navy);max-width:14ch}
-.auth-card{padding:32px}
+.auth-card{padding:32px}.auth-card .notice{margin-top:14px}
 .auth-card h1{font-size:26px}.auth-card>.muted{margin-top:6px}
 .auth-card form{margin-top:8px}
 .auth-card .wide{margin-top:16px}
