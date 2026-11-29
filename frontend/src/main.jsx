@@ -74,13 +74,13 @@ function App(){
    :tab==='admin-login'||(ADMIN.includes(tab)&&!adminKey)?<AdminLogin busy={busyKey==='admin-login'} go={go} onLogin={k=>run(async()=>{await refreshAdmin(k);setAdminKey(k);show('admin')},'admin-login')}/>
    :ADMIN.includes(tab)?<AdminView section={tab==='admin-cleaners'?'cleaners':'bookings'} config={config} rows={rows} cleaners={staffCleaners} busyKey={busyKey} refresh={()=>run(()=>refreshAdmin(adminKey),'admin-refresh')} update={update} reassign={reassign} createCleaner={createCleaner} updateCleaner={updateCleaner} go={go}/>
    :tab==='cleaner'?<CleanerView user={user} config={config} data={cleanerData} busyKey={busyKey} advance={advance} refresh={()=>run(loadJobs,'cleaner-refresh')}/>
-   :['login','signup'].includes(tab)?<AuthView key={tab} mode={tab} go={go} onSuccess={onAuth}/>
+   :['login','signup'].includes(tab)?<AuthView key={tab} mode={tab} go={go} onSuccess={onAuth} notice={message}/>
    :tab==='dashboard'?<Dashboard user={user} config={config} bookings={accountBookings} go={go} choose={choose} search={search} setSearch={setSearch} open={openBooking}/>
    :tab==='detail'?<ServiceView config={config} serviceId={form.serviceId} go={go} user={user} setStep={setStep}/>
    :tab==='book'?<BookView config={config} form={form} setForm={setForm} step={step} setStep={setStep} availability={availability} busyKey={busyKey} setError={setError} submit={submit}/>
    :tab==='bookings'?<BookingsView config={config} accountBookings={accountBookings} booking={booking} load={load} busyKey={busyKey} go={go} cancel={()=>run(async()=>setBooking(await api('/bookings/'+booking.id+'/cancel',{method:'POST'})),'cancel')} feedback={(rating,comment)=>run(async()=>{setBooking(await api('/bookings/'+booking.id+'/feedback',{method:'POST',body:JSON.stringify({rating,comment})}));setMessage('Thank you for helping us improve.');},'feedback')}/>
    :<HomeView config={config} go={go} choose={choose}/>;
-  const content=<>{config?.demo&&<p className="demo">Classroom demo · use fictional details only.</p>}{error&&<div className="notice error" role="alert">{error}</div>}{message&&<div className="notice" role="status">{message}</div>}<div className="view" key={ready?tab:'loading'}>{body}</div></>;
+  const content=<>{config?.demo&&<p className="demo">Classroom demo · use fictional details only.</p>}{error&&<div className="notice error" role="alert">{error}</div>}{message&&!['login','signup'].includes(tab)&&<div className="notice" role="status">{message}</div>}<div className="view" key={ready?tab:'loading'}>{body}</div></>;
   const Layout=layout==='staff'?StaffLayout:layout==='app'?ProtectedLayout:PublicLayout;
   return <><a className="skip-link" href="#main-content">Skip to content</a><RouteProgress active={navigating||!ready}/><Layout tab={tab} go={go} user={user} logout={logout} loggingOut={busyKey==='logout'} adminKey={adminKey} adminLogout={()=>{clearAdmin();go('admin-login')}}>{content}</Layout></>;
 }
