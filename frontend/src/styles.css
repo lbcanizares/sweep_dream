@@ -89,7 +89,7 @@ button:disabled{cursor:not-allowed;opacity:.55}
 .side-link.active{background:var(--navy-tint);color:var(--navy);font-weight:600}
 .sidebar-foot{margin-top:auto;display:none;gap:8px;padding-top:16px;border-top:1px solid var(--border)}
 .side-user{display:flex;align-items:center;gap:12px;padding:6px 14px 8px;min-width:0}
-.side-user strong,.side-user small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.side-user>span{min-width:0}.side-user strong,.side-user small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .side-user small{color:var(--faint);font-size:13px}
 .side-logout{justify-content:flex-start}.side-logout>span{display:flex;align-items:center;gap:12px}
 .backdrop{display:none}
@@ -370,7 +370,7 @@ code{display:block;margin-top:8px;padding:12px;border-radius:10px;background:var
 .cleaner-list{list-style:none;margin:12px 0 0;padding:0}
 .cleaner-row{display:grid;gap:10px;padding:14px 0;border-top:1px solid var(--rule)}
 .cleaner-who{display:flex;align-items:center;gap:12px;min-width:0}.cleaner-who>div{min-width:0}
-.cleaner-who small{display:block;color:var(--muted);font-size:13px}
+.cleaner-who small{display:block;color:var(--muted);font-size:13px;overflow-wrap:anywhere}
 .cleaner-actions{display:flex;flex-wrap:wrap;gap:8px}
 .cleaner-row.editing{margin:0 -12px;padding:14px 12px;border-radius:12px;background:var(--navy-wash)}
 .cleaner-actions{align-items:center;gap:16px}
@@ -412,6 +412,7 @@ label .fine{display:block;margin-top:6px;font-weight:400}
  .book-grid{grid-template-columns:minmax(0,1fr)}.side{position:static}
  .detail-grid{grid-template-columns:minmax(0,1fr)}.detail-art{position:static;min-height:220px}.detail-photo{min-height:0}.detail-photo img{aspect-ratio:4/3}
 }
+@media (min-width:768px) and (max-width:899px){.booking-timeline{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:767px){
  :root{--pad:16px;--top:60px}
  .topbar{padding:0 12px 0 6px;gap:4px}
@@ -446,6 +447,7 @@ label .fine{display:block;margin-top:6px;font-weight:400}
  .steps{gap:10px}.steps li{font-size:13px;gap:6px}.steps li:not(.current){font-size:0;gap:0}
  .summary{grid-template-columns:minmax(0,1fr);padding:16px}
  .booking-timeline{grid-template-columns:minmax(0,1fr)}
+ input,select,textarea{font-size:16px}/* iOS Safari zooms in on fields under 16px when they get focus */
  .calendar-buttons,.calendar-buttons .secondary{flex:1}
  .map-box{height:280px}.map-preview{height:180px}
  .map-dialog-backdrop{padding:0}.map-dialog{width:100%;height:100dvh;border-radius:0}
